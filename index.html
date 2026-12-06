@@ -263,7 +263,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 const MODELS=new Set();const LIST_SYN={'할인':'sale','할인차량':'sale','할인차':'sale','할인재고':'sale','한정':'sale','한정재고':'sale','한정차량':'sale','즉시':'now','즉시출고':'now','즉출':'now','출고가능':'now','선배정':'pre','선배정차량':'pre'};const FUEL_SYN={'하이브리드':'하이브리드','hev':'하이브리드','하브':'하이브리드','hybrid':'하이브리드','전기':'전기','전기차':'전기','lpg':'LPG','lpi':'LPG','가솔린':'가솔린','휘발유':'가솔린','gsl':'가솔린','디젤':'디젤'};let DATA=null, view=[], shown=0;
 const S={tab:'all',model:'',q:'',ext:'',fuel:'',trim:'',sort:'def'};
-const h=location.hash.slice(1);if(TAB_NAME[h])S.tab=h;
+if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
 function save(){try{localStorage.setItem('bm_stock',JSON.stringify({tab:S.tab}));}catch(e){}}
 
 const $=id=>document.getElementById(id);
@@ -285,7 +285,6 @@ fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 function selectTab(k,keep){
   S.tab=k; if(!keep){S.model='';S.ext='';S.fuel='';S.trim='';}
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
-  if(location.hash.slice(1)!==k){try{history.replaceState(null,'','#'+k);}catch(e){location.hash=k;}}
   save(); buildModels(); buildSelects(); apply();
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)selectTab(b.dataset.k);});
