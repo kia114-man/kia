@@ -262,8 +262,7 @@ const won=n=>(n/10000).toLocaleString('ko-KR',{maximumFractionDigits:0});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const MODELS=new Set();const LIST_SYN={'할인':'sale','할인차량':'sale','할인차':'sale','할인재고':'sale','한정':'sale','한정재고':'sale','한정차량':'sale','즉시':'now','즉시출고':'now','즉출':'now','출고가능':'now','선배정':'pre','선배정차량':'pre'};const FUEL_SYN={'하이브리드':'하이브리드','hev':'하이브리드','하브':'하이브리드','hybrid':'하이브리드','전기':'전기','전기차':'전기','lpg':'LPG','lpi':'LPG','가솔린':'가솔린','휘발유':'가솔린','gsl':'가솔린','디젤':'디젤'};let DATA=null, view=[], shown=0;
-const S={tab:'now',model:'',q:'',ext:'',fuel:'',trim:'',sort:'def'};
-try{const s=JSON.parse(localStorage.getItem('bm_stock')||'{}');if(s.tab)S.tab=s.tab;}catch(e){}
+const S={tab:'all',model:'',q:'',ext:'',fuel:'',trim:'',sort:'def'};
 const h=location.hash.slice(1);if(TAB_NAME[h])S.tab=h;
 function save(){try{localStorage.setItem('bm_stock',JSON.stringify({tab:S.tab}));}catch(e){}}
 
