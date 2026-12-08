@@ -69,8 +69,9 @@ button,input,select{font:inherit;color:inherit}
 @keyframes npulse{0%,100%{box-shadow:0 4px 14px rgba(232,35,58,.35)}50%{box-shadow:0 4px 22px rgba(232,35,58,.65)}}
 @media (prefers-reduced-motion:reduce){.nbtn{animation:none}}
 .dl{display:flex;align-items:center;gap:6px;margin:8px 0 0}
-.dl>span{flex:none;font-size:13px;font-weight:800;color:var(--ink2)}
-.dl a{flex:1;min-width:0;text-align:center;padding:9px 4px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:#05141f;font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.dl a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1.5px solid #05141f;border-radius:10px;background:#fff;color:#05141f;text-decoration:none;white-space:nowrap}
+.dl a b{font-size:14.5px;font-weight:900}
+.dl a small{font-size:12px;font-weight:700;color:var(--ink2)}
 .dl a:active{transform:scale(.97)}
 .nwrap{position:fixed;inset:0;background:rgba(5,20,31,.55);display:none;z-index:45;align-items:flex-end;justify-content:center}
 .nwrap.show{display:flex}
@@ -161,7 +162,7 @@ button,input,select{font:inherit;color:inherit}
 .loading{padding:60px 0;text-align:center;color:var(--ink3)}
 </style>
 <script>
-(function(){const APP_VER='20261208a';
+(function(){const APP_VER='20261208b';
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
   if(j.v&&j.v!==APP_VER){const u=new URL(location.href);if(u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);location.replace(u.toString());}}
 }).catch(()=>{});})();
@@ -185,7 +186,7 @@ fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=
 <div class="bar" id="bar">
   <div class="wrap">
     <button class="nbtn" id="nOpen">📅 차종별 납기안내 <small id="nSub">눌러서 보기 ›</small></button>
-    <div class="dl" id="dl"><span>📥 엑셀</span><a href="xls/즉시출고가능 재고.xlsx" download>즉시출고</a><a href="xls/한정재고(할인재고).xlsx" download>할인재고</a><a href="xls/선배정.xlsx" download>선배정</a></div>
+    <div class="dl" id="dl"><a href="xls/즉시출고가능 재고.xlsx" download><b>즉시출고</b><small>📥 다운받기</small></a><a href="xls/한정재고(할인재고).xlsx" download><b>할인재고</b><small>📥 다운받기</small></a><a href="xls/선배정.xlsx" download><b>선배정</b><small>📥 다운받기</small></a></div>
     <div class="notice fold" id="notice" hidden></div>
     <div class="search">
       <input id="q" type="search" placeholder="검색: 예) 하이리무진 스노우 / 노블레스 선루프" autocomplete="off">
