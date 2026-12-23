@@ -162,7 +162,7 @@ button,input,select{font:inherit;color:inherit}
 .loading{padding:60px 0;text-align:center;color:var(--ink3)}
 </style>
 <script>
-(function(){const APP_VER='20261208b';
+(function(){const APP_VER='20261223a';
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
   if(j.v&&j.v!==APP_VER){const u=new URL(location.href);if(u.searchParams.get('v')!==j.v){u.searchParams.set('v',j.v);location.replace(u.toString());}}
 }).catch(()=>{});})();
@@ -416,5 +416,6 @@ $('nClose').onclick=nClose;$('nWrap').addEventListener('click',e=>{if(e.target.i
 $('nQ').addEventListener('input',nRender);
 })();
 </script>
+<script data-goatcounter="https://kia114.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
